@@ -1,0 +1,31 @@
+package org.example.webbdemo;
+
+public enum MusicGenre {
+    POP,
+    ROCK,
+    HIP_HOP,
+    RAP,
+    RNB,
+    JAZZ,
+    BLUES,
+    CLASSICAL,
+    ELECTRONIC,
+    HOUSE,
+    TECHNO,
+    TRANCE,
+    COUNTRY,
+    FOLK,
+    METAL,
+    PUNK,
+    REGGAE,
+    SOUL,
+    FUNK,
+    LATIN,
+    K_POP,
+    J_POP,
+    INDIE,
+    ALTERNATIVE,
+    SOUNDTRACK,
+    LOFI,
+    AMBIENT
+}

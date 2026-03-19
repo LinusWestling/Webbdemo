@@ -19,7 +19,7 @@ public class MusicEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @NotBlank(message = "The song needs a name")
     @Size(min = 2, max = 100)
@@ -28,6 +28,9 @@ public class MusicEntity {
     @NotBlank(message = "Someone has to have made the song")
     @Size(min = 3, max = 100)
     private String artist;
+
+    @NotBlank(message = "You need a description for some reason")
+    private String description;
 
     @Enumerated(EnumType.STRING)
     private MusicGenre genre;

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Music Details')}"></head>
+<body>
+    <div class="container">
+        <div th:replace="~{layout :: nav}"></div>
+        
+        <h1 th:text="${music.title}">Song Title</h1>
+        
+        <div style="display: grid; grid-template-columns: 150px 1fr; gap: 1rem; margin: 2rem 0;">
+            <div style="font-weight: bold;">Artist:</div>
+            <div th:text="${music.artist}">Artist Name</div>
+
+            <div style="font-weight: bold;">Genre:</div>
+            <div th:text="${music.genre}">Genre</div>
+
+            <div style="font-weight: bold;">Duration:</div>
+            <div th:text="${music.durationInMinutes} + ' minutes'">0 minutes</div>
+
+            <div style="font-weight: bold;">Release Date:</div>
+            <div th:text="${music.releaseDate}">2024-01-01</div>
+
+            <div style="font-weight: bold;">Description:</div>
+            <div th:text="${music.description}">Description text goes here.</div>
+        </div>
+
+        <div style="margin-top: 2rem; border-top: 1px solid #e2e8f0; padding-top: 1rem;">
+            <a th:href="@{/music/{id}/edit(id=${music.id})}" class="btn btn-success">Edit Song</a>
+            <a th:href="@{/music}" class="btn btn-secondary">Back to List</a>
+            <a th:href="@{/music/{id}/delete(id=${music.id})}" 
+               class="btn btn-danger" 
+               style="float: right;"
+               onclick="return confirm('Are you sure you want to delete this song?')">Delete Song</a>
+        </div>
+    </div>
+</body>
+</html>

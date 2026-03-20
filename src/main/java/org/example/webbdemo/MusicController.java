@@ -41,25 +41,39 @@ public class MusicController {
         return "music/list";
     }
 
+    @GetMapping("/create")
     public String showCreateForm(Model model) {
         model.addAttribute("musicForm", new CreateMusicDTO());
-                return "music/form";
+        model.addAttribute("genres", MusicGenre.values());
+        return "music/form";
     }
 
+    @PostMapping("/create")
     public String createMusic(
             @Valid
             @ModelAttribute("musicForm")
             CreateMusicDTO dto,
-            BindingResult result) {
+            BindingResult result,
+            Model model) {
 
         if (result.hasErrors()) {
+            model.addAttribute("genres", MusicGenre.values());
             return "music/form";
         }
         service.create(dto);
         return "redirect:/music";
     }
 
-    @PostMapping("/{id}")
+    @GetMapping("/{id}/edit")
+    public String showEditForm(@PathVariable Long id, Model model) {
+        MusicDTO music = service.findById(id);
+        model.addAttribute("musicForm", UpdateMusicDTO.from(music));
+        model.addAttribute("id", id);
+        model.addAttribute("genres", MusicGenre.values());
+        return "music/edit";
+    }
+
+    @PostMapping("/{id}/edit")
     public String updateMusic(
             @PathVariable Long id,
             @Valid @ModelAttribute("musicForm") UpdateMusicDTO dto,
@@ -67,7 +81,8 @@ public class MusicController {
             Model model) {
         if (result.hasErrors()) {
             model.addAttribute("id", id);
-            return "movie/edit";
+            model.addAttribute("genres", MusicGenre.values());
+            return "music/edit";
         }
         service.update(id, dto);
         return "redirect:/music";

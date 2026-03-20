@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Error - Not Found')}"></head>
+<body>
+    <div class="container">
+        <div th:replace="~{layout :: nav}"></div>
+        <h1>404 - Not Found</h1>
+        <p th:text="${errorMessage}">Error message</p>
+        <a th:href="@{/music}" class="btn btn-primary">Back to List</a>
+    </div>
+</body>
+</html>

@@ -33,7 +33,7 @@ public class MusicService {
 
     public MusicDTO findById(Long id) {
         MusicEntity entity = repo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Music not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Music with id " + id + " not found"));
         return mapper.toDTO(entity);
     }
 
@@ -46,7 +46,7 @@ public class MusicService {
     @Transactional
     public void update(Long id, UpdateMusicDTO dto) {
         MusicEntity entity = repo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Could not find the song... or something?"));
+                .orElseThrow(() -> new ResourceNotFoundException("Music with id " + id + " not found"));
         mapper.updateEntityFromDTO(dto, entity);
         repo.save(entity);
     }
@@ -54,7 +54,7 @@ public class MusicService {
     @Transactional
     public void delete(Long id) {
         if (!repo.existsById(id))
-            throw new RuntimeException("The song you are looking for, with id'" + id + "' does not exist");
+            throw new ResourceNotFoundException("The song you are looking for, with id '" + id + "' does not exist");
 
         repo.deleteById(id);
     }

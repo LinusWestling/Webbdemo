@@ -8,7 +8,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.example.webbdemo.MusicGenre;
-import tools.jackson.databind.util.ExceptionUtil;
 
 import java.time.LocalDate;
 
